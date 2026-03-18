@@ -3,11 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social BFS</title>
+    <title>Shamwari BFS Friend Suggestions</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { width: 80%; margin: 0 auto; }
+        header { background: #333; color: #fff; padding: 10px 0; text-align: center; }
+        .panel { padding: 20px; margin: 20px 0; background: #fff; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .suggestion-card { padding: 15px; background: #eaeaea; margin: 10px 0; border-radius: 5px; }
+        .animation { transition: all 0.3s; }
+    </style>
 </head>
 <body>
-    <h1>Social BFS</h1>
-    <p>This page outlines the Breadth-First Search (BFS) algorithm as it applies to social graphs.</p>
-    <p>....</p>
+    <header>
+        <h1>Shamwari BFS Friend Suggestions</h1>
+    </header>
+    <div class="container">
+        <div class="panel">
+            <h2>Suggested Friends</h2>
+            <div id="suggestions"></div>
+        </div>
+    </div>
+    <script>
+        // Sample graph data structure
+        const graph = {
+            "A": ["B", "C"],
+            "B": ["A", "D", "E"],
+            "C": ["A", "F"],
+            "D": ["B"],
+            "E": ["B", "F"],
+            "F": ["C", "E"]
+        };
+
+        function bfs(start) {
+            let visited = new Set();
+            let queue = [start];
+            let suggestions = [];
+
+            while (queue.length > 0) {
+                let node = queue.shift();
+                if (!visited.has(node)) {
+                    visited.add(node);
+                    suggestions.push(node);
+                    for (let neighbor of graph[node]) {
+                        queue.push(neighbor);
+                    }
+                }
+            }
+            return suggestions;
+        }
+
+        function displaySuggestions() {
+            const suggestions = bfs("A"); // Change start node if needed
+            const suggestionsDiv = document.getElementById("suggestions");
+            suggestionsDiv.innerHTML = suggestions.map(s => `<div class='suggestion-card'>${s}</div>`).join("");
+        }
+
+        displaySuggestions();
+    </script>
 </body>
 </html>
